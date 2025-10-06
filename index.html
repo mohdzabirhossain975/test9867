@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoTracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        #status {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>GeoTracker</h1>
+    <p id="status">Click the button below to track your location.</p>
+    <button onclick="getLocation()">Get My Location</button>
+    <p id="result"></p>
+
+    <script>
+        // Function to request the geolocation
+        function getLocation() {
+            const statusElement = document.getElementById("status");
+            const resultElement = document.getElementById("result");
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    // Get latitude and longitude
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    // Update status and result
+                    statusElement.innerHTML = "Location found!";
+                    resultElement.innerHTML = `Latitude: ${latitude} <br>Longitude: ${longitude}`;
+
+                    // Send the location data to the server using AJAX (XMLHttpRequest)
+                    const xhttp = new XMLHttpRequest();
+                    xhttp.open("GET", `store.php?lat=${latitude}&long=${longitude}`, true);
+                    xhttp.send();
+                }, function() {
+                    statusElement.innerHTML = "Unable to retrieve your location.";
+                });
+            } else {
+                statusElement.innerHTML = "Geolocation is not supported by your browser.";
+            }
+        }
+    </script>
+</body>
+</html>
